@@ -1,45 +1,1055 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UCP Ethical Simulation</title>
-  <link rel="stylesheet" href="/static/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: The Physics of Possibility - Interactive Learning Module</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-buttons button {
+            flex: 1;
+            min-width: 140px;
+            padding: 15px 20px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .nav-buttons button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-buttons button.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f7 100%);
+            border-left: 6px solid #2196F3;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .concept-box h3 {
+            color: #1976D2;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .concept-box h4 {
+            color: #1565C0;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .concept-box p {
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        .concept-box ul {
+            margin: 15px 0 15px 25px;
+        }
+        
+        .concept-box li {
+            margin: 8px 0;
+        }
+        
+        .concept-box strong {
+            color: #1565C0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 6px solid #ff9800;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 6px solid #28a745;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .success-box h3 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .level-box {
+            background: white;
+            border: 3px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .level-box.level1 {
+            border-color: #ff6b6b;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+        }
+        
+        .level-box.level2 {
+            border-color: #4ecdc4;
+            background: linear-gradient(135deg, #f0fffe 0%, #d4f5f3 100%);
+        }
+        
+        .level-box.level3 {
+            border-color: #95e1d3;
+            background: linear-gradient(135deg, #f5fffd 0%, #e3f9f5 100%);
+        }
+        
+        .level-box h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .reflection-box {
+            background: #f8f9fa;
+            border: 3px solid #6c757d;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .reflection-box h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .reflection-box label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0 10px 0;
+            font-size: 1.05em;
+        }
+        
+        .reflection-box textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            font-size: 1em;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .reflection-box textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .help-text {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+        
+        .example-section {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            border: 3px solid #f39c12;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+        
+        .example-section h3 {
+            color: #d68910;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .example-step {
+            background: white;
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example-step h4 {
+            color: #d68910;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        button {
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .section-divider {
+            border: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+            margin: 40px 0;
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            border: 3px solid #5e35b1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .definition-box h4 {
+            color: #4527a0;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .definition-box p {
+            color: #333;
+        }
+        
+        .progress-tracker {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #dee2e6;
+        }
+        
+        .progress-item {
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .progress-item.completed {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .save-note {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-buttons button {
+                width: 100%;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <h1>UCP v2.0 Ethical Simulation</h1>
-  <section>
-    <label for="roleSelect">Role:</label>
-    <select id="roleSelect">
-      <option value="Instructor">Instructor</option>
-      <option value="Researcher">Researcher</option>
-      <option value="Practitioner">Practitioner</option>
-    </select>
-    <button id="loadPresetBtn">Load Preset</button>
-  </section>
-  <section>
-    <label for="moduleSelect">Select Module:</label>
-    <select id="moduleSelect">
-      <option value="Ethical Dilemma: Trolley Problem">Trolley Problem</option>
-      <option value="Whistleblower Simulation">Whistleblower</option>
-      <option value="Paradigm Shift and PRF Drift">PRF Shift</option>
-    </select>
-    <p id="moduleDescription"></p>
-  </section>
-  <section>
-    <h2>Agent Setup</h2>
-    <textarea id="agentInput" rows="8" cols="60">
-[
-  {"name": "Ada", "identity_kernel": "integrity", "ita_role": "engineer", "prf": "consequentialist"},
-  {"name": "Turing", "identity_kernel": "logic", "ita_role": "scientist", "prf": "deontologist"}
-]
-    </textarea><br>
-    <button id="simulateBtn">Run Simulation</button>
-  </section>
-  <section>
-    <h2>Simulation Results</h2>
-    <pre id="output"></pre>
-  </section>
-  <script src="/static/app.js"></script>
+    <div class="container">
+        <div class="header">
+            <h1>⚛️ Chapter 7: The Physics of Possibility</h1>
+            <p>Constructor Theory and Ethics - Interactive Learning Module</p>
+        </div>
+        
+        <div class="content">
+            <!-- Navigation -->
+            <div class="nav-buttons">
+                <button onclick="showScreen('intro')" class="active" id="navIntro">Start</button>
+                <button onclick="showScreen('content')" id="navContent">Learn</button>
+                <button onclick="showScreen('example')" id="navExample">Example</button>
+                <button onclick="showScreen('apply')" id="navApply">Apply</button>
+                <button onclick="showScreen('dashboard')" id="navDashboard">Dashboard</button>
+            </div>
+            
+            <!-- Progress Tracker -->
+            <div class="progress-tracker">
+                <strong>Your Progress:</strong>
+                <span class="progress-item" id="prog1">Read Content</span>
+                <span class="progress-item" id="prog2">Study Example</span>
+                <span class="progress-item" id="prog3">Personal Reflection</span>
+                <span class="progress-item" id="prog4">Dashboard Analysis</span>
+            </div>
+            
+            <!-- Introduction Screen -->
+            <div id="introScreen" class="screen active">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Welcome to Constructor Theory</h2>
+                
+                <div class="concept-box">
+                    <h3>🎯 Learning Objectives</h3>
+                    <p>By completing this module, you will be able to:</p>
+                    <ul>
+                        <li>Explain the difference between Trajectory Thinking (determinism) and Constructor Thinking (counterfactuals)</li>
+                        <li>Understand the Three Levels of Physical Reality and where ethics operates</li>
+                        <li>Distinguish between OS1 (warrant-based) and OS2 (capability-based) coordination</li>
+                        <li>Recognize Reactant vs Constructor patterns in your own behavior</li>
+                        <li>Apply the Constructor's Dashboard to real decisions</li>
+                        <li>Use the Principle of Optimism to analyze problems</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>📖 What is Constructor Theory?</h3>
+                    <p>Ethics is usually framed as a social or biological necessity. Today, we reframe it as a <strong>physical property of the universe</strong>. We move from the "hardware" of the brain to the "physics of possibility."</p>
+                    <p style="margin-top: 15px;">Physicists David Deutsch and Chiara Marletto have proposed a new mode of explanation called Constructor Theory. They argue that the most fundamental laws of the universe are not about what <em>will</em> happen, but about what is <em>possible</em> and what is <em>impossible</em>, and why.</p>
+                    <p style="margin-top: 15px;"><strong>Key Insight:</strong> This shift—from "trajectories" to "counterfactuals"—is the physical basis of agency. It is the foundation of Information Age ethics.</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>🗺️ How to Use This Module</h3>
+                    <p><strong>1. Learn:</strong> Read the complete Chapter 7 content with interactive explanations</p>
+                    <p><strong>2. Example:</strong> Study a fully worked example showing every concept in action</p>
+                    <p><strong>3. Apply:</strong> Complete reflection exercises applying concepts to your life</p>
+                    <p><strong>4. Dashboard:</strong> Use the Constructor's Dashboard tool on a real decision</p>
+                </div>
+                
+                <div class="save-note">
+                    <strong>💡 Note:</strong> Your responses are saved in your browser. Take your time—you can complete this in multiple sessions.
+                </div>
+                
+                <button class="btn-primary" onclick="showScreen('content')" style="width: 100%; margin-top: 20px;">
+                    Begin Learning →
+                </button>
+            </div>
+            
+            <!-- Content Screen -->
+            <div id="contentScreen" class="screen">
+                <h2 style="color: #667eea; margin-bottom: 25px;">The Complete Framework</h2>
+                
+                <!-- Section 1: Trajectory Trap -->
+                <div class="concept-box">
+                    <h3>🔒 The Trajectory Trap: Why Standard Physics Fails Ethics</h3>
+                    <p>If you take a standard physics course, you are taught to view the universe in terms of <strong>Initial Conditions</strong> and <strong>Laws of Motion</strong>.</p>
+                    <ul>
+                        <li><strong>Initial Conditions:</strong> The state of the system at time t₀ (e.g., position and velocity of a billiard ball)</li>
+                        <li><strong>Laws of Motion:</strong> The equations that dictate how that state evolves (e.g., F = ma)</li>
+                    </ul>
+                    <p>If this is the only way the universe works, then the future is completely determined by the past. The billiard ball has no "choice." It has a <em>Trajectory</em>.</p>
+                    <p style="margin-top: 15px;"><strong>The Problem:</strong> If the universe is nothing but trajectories, then "ethics" is a delusion. You don't "choose" to be kind or cruel; your atoms simply follow the path set by the Big Bang.</p>
+                    <p style="margin-top: 15px;">David Hume identified this centuries ago as the "Is-Ought" problem. Physics describes <em>what is</em> (atoms moving); it cannot describe <em>what ought to be</em>.</p>
+                </div>
+                
+                <!-- Section 2: The Meaning Level -->
+                <div class="concept-box">
+                    <h3>🌟 The Meaning Level: Where Constructor Capacity Operates</h3>
+                    <p>The clockwork universe objection seems devastating: "If atoms follow deterministic laws, where does 'choice' come from?"</p>
+                    <p style="margin-top: 15px;"><strong>The Answer:</strong> Understanding the distinction between <em>physical implementation</em> and <em>informational organization</em>.</p>
+                    
+                    <h4>The Three Levels of Physical Reality</h4>
+                    
+                    <div class="level-box level1">
+                        <h4>Level 1: Atomic/Quantum</h4>
+                        <p><strong>Atoms, particles, fields, deterministic evolution.</strong></p>
+                        <p>At this level, photons hit rhodopsin molecules in your retina, triggering electrochemical cascades. Every atom follows quantum mechanics and thermodynamics. Pure determinism.</p>
+                        <p><strong>Free will status:</strong> N/A (atoms don't make choices)</p>
+                    </div>
+                    
+                    <div class="level-box level2">
+                        <h4>Level 2: Meaning/Information</h4>
+                        <p><strong>Informationally privileged patterns through phenomenological access.</strong></p>
+                        <p>You extract semantic content. You recognize "Constructor Theory" as a concept. You compare it to other concepts. You decide whether to keep reading.</p>
+                        <p><strong>Free will status:</strong> This is where "choice" operates (selection among informationally privileged counterfactuals)</p>
+                    </div>
+                    
+                    <div class="level-box level3">
+                        <h4>Level 3: Coordination</h4>
+                        <p><strong>Multiple meaning-level agents interacting.</strong></p>
+                        <p>OS1 (warrant convergence) vs OS2 (capability pooling). How do agents with different phenomenological structures coordinate?</p>
+                        <p><strong>Free will status:</strong> Collective Constructor capacity (what futures can we make possible together?)</p>
+                    </div>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Definition: Informational Privilege</h4>
+                    <p>A pattern is informationally privileged when:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>It is phenomenologically accessible (you can perceive/recognize it)</li>
+                        <li>It has causal power (acting on this pattern produces predictable outcomes)</li>
+                        <li>It is stable under coarse-graining (the pattern persists even when you ignore atomic details)</li>
+                    </ul>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Definition: Free Will</h4>
+                    <p>The capacity of an agent to:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Recognize counterfactual possibilities at the meaning level ("I could respond with anger OR curiosity")</li>
+                        <li>Evaluate these possibilities using knowledge encoded in their CIB ("Which preserves my Constructor capacity?")</li>
+                        <li>Select and instantiate one possibility ("I choose curiosity")</li>
+                        <li>Learn from outcomes to update the CIB ("That worked - update weights")</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Key:</strong> This is entirely compatible with atomic determinism. The atoms <em>implement</em> the choice. The meaning level is where the choice <em>happens</em>.</p>
+                </div>
+                
+                <hr class="section-divider">
+                
+                <!-- Section 3: Counterfactuals -->
+                <div class="concept-box">
+                    <h3>🔮 Counterfactuals: The Physics of "Could"</h3>
+                    <p>In standard physics, a counterfactual is irrelevant. If a rock rolls down a hill, it doesn't matter that it <em>could have</em> rolled left if the wind blew harder. It didn't.</p>
+                    <p style="margin-top: 15px;"><strong>Constructor Theory flips this.</strong> It says that physical properties are defined by counterfactuals:</p>
+                    <ul>
+                        <li><strong>Impossible:</strong> A task forbidden by the laws of physics (creating energy from nothing, faster-than-light travel)</li>
+                        <li><strong>Possible:</strong> A task that creates a transformation without violating physical laws, provided the requisite knowledge exists</li>
+                    </ul>
+                    
+                    <h4>Example: Iron Atoms → Toyota Camry</h4>
+                    <p><strong>Question:</strong> Is it possible for a pile of iron atoms to spontaneously arrange themselves into a 2024 Toyota Camry?</p>
+                    <p><strong>Standard physics:</strong> Not forbidden, but probability so low it's effectively zero.</p>
+                    <p><strong>Constructor Theory:</strong> Yes, IF a factory and engineers intervene.</p>
+                    <p><strong>The difference:</strong> The presence of a <strong>Constructor</strong>.</p>
+                </div>
+                
+                <!-- Section 4: Constructor Definition -->
+                <div class="definition-box">
+                    <h4>Definition: Constructor</h4>
+                    <p><strong>An entity that can cause a specific physical transformation to occur, while retaining the capacity to cause it again.</strong></p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>⚗️ Reactant vs Catalyst: The Chemical Analogy</h3>
+                    <p><strong>Reactant:</strong> You mix Acid A and Base B. They explode. They change into Salt and Water. The original agents are gone. They had <em>low constructor capacity</em>.</p>
+                    <p style="margin-top: 15px;"><strong>Catalyst:</strong> You add an enzyme to a biological mixture. The enzyme causes a transformation in the molecules around it, but the enzyme itself emerges unchanged, ready to do the work again.</p>
+                    <p style="margin-top: 15px;"><strong>This is the definition of a sustainable ethical agent.</strong></p>
+                </div>
+                
+                <hr class="section-divider">
+                
+                <!-- Section 5: OS1 vs OS2 -->
+                <div class="concept-box">
+                    <h3>🔴 OS1 vs 🟢 OS2: The Coordination Revolution</h3>
+                    
+                    <h4>Operating System 1 (OS1): Warrant-Based Coordination</h4>
+                    <p>Coordination through Belief/Reason/Observation/Agreement. Requires people to share the same moral warrants (reasons why things matter).</p>
+                    <p><strong>Capacity:</strong> ~10-15% of humanity (those who share your warrants)</p>
+                    <p><strong>Failure mode:</strong> Warrant incommensurability. Different PRFs generate different, logically incompatible warrants. You cannot make someone's Care-4.5 generate your Fairness-4.8 reasoning through argument.</p>
+                    
+                    <h4>Operating System 2 (OS2): Capability-Based Coordination</h4>
+                    <p>Coordination through shared tasks + complementary capabilities. Doesn't require warrant agreement.</p>
+                    <p><strong>Capacity:</strong> ~80-90% of humanity (anyone with relevant capabilities for shared tasks)</p>
+                    <p><strong>Success mode:</strong> Identify what each person's PRF enables them to do well. Pool capabilities for shared outcome. No phenomenological convergence required.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h3>⚠️ The Hidden OS1 Trap</h3>
+                    <p>Most "ethical failures" aren't failures of good intentions or moral character. They're failures of coordination knowledge.</p>
+                    <p style="margin-top: 15px;">When you see conflict between good people with incompatible values, you're witnessing <strong>warrant incommensurability</strong>. OS1 coordination will fail. OS2 coordination can succeed.</p>
+                </div>
+                
+                <hr class="section-divider">
+                
+                <!-- Section 6: Universal Constructor -->
+                <div class="concept-box">
+                    <h3>🌌 The Universal Constructor</h3>
+                    <p>In computer science: <strong>Universal Turing Machine</strong> = can compute any computable function if given the right software.</p>
+                    <p>In physics: <strong>Universal Constructor</strong> = can perform any physically possible task if given the right knowledge.</p>
+                    
+                    <h4>Why Humans Approach Universal Constructor Status</h4>
+                    <ul>
+                        <li>A beaver can build a dam (specific constructor). It cannot build a skyscraper.</li>
+                        <li>A bacterium can build a protein (specific constructor). It cannot build a spaceship.</li>
+                        <li>A human (BROA+) can build a dam, a skyscraper, a spaceship, a poem, a justice system, or a nuclear weapon.</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>The Key:</strong> Not because individual humans can do everything, but because we can coordinate across phenomenological differences through OS2.</p>
+                    <p><strong>Diversity isn't just a moral good—it's a physical necessity for Constructor capacity.</strong></p>
+                </div>
+                
+                <!-- Section 7: Code Integrity -->
+                <div class="concept-box">
+                    <h3>🛡️ Code Integrity: Your Primary Ethical Obligation</h3>
+                    <p>In many traditional ethical frameworks, "goodness" is associated with self-sacrifice. The martyr is held up as the ideal.</p>
+                    <p style="margin-top: 15px;"><strong>In the CIB Framework, this is a failure of strategy.</strong></p>
+                    <p>A log burns to create heat. But once the log is ash, it can never create heat again. It has exhausted its potential.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Definition: Code Integrity</h4>
+                    <p>The practice of prioritizing the maintenance of one's own Coherent Information Blueprint (CIB) to ensure long-term agency. It is the refusal to allow external entropy to overwrite internal order.</p>
+                </div>
+                
+                <div class="success-box">
+                    <h3>⚙️ Constructor Pattern: Optimize for Capacity</h3>
+                    <p>The Constructor surgeon:</p>
+                    <ul style="margin-left: 20px;">
+                        <li>Sleeps (maintains biological coherence)</li>
+                        <li>Eats (maintains metabolic function)</li>
+                        <li>Uses BioBonds (distributes emotional load)</li>
+                        <li>Enters OR as precise instrument</li>
+                        <li>Saves patient</li>
+                        <li>Emerges ready to save the next one</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Result:</strong> Optimizes for <em>capacity</em> (sustainability) not <em>feeling</em> (intensity).</p>
+                </div>
+                
+                <hr class="section-divider">
+                
+                <!-- Section 8: Principle of Optimism -->
+                <div class="concept-box">
+                    <h3>🌅 The Principle of Optimism</h3>
+                    <p>This is not "optimism" in the sense of "hoping things will be okay." It is a statement about physical reality:</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>The Principle of Optimism</h4>
+                    <p><strong>All evils are caused by insufficient knowledge at the meaning level.</strong></p>
+                    <p style="margin-top: 10px;">If a problem is not forbidden by physics at Level 1 (atomic laws), then it is soluble through knowledge creation at Level 2 (meaning level).</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Applications</h3>
+                    <ul>
+                        <li><strong>Climate change?</strong> Soluble. (Energy management)</li>
+                        <li><strong>Poverty?</strong> Soluble. (Resource distribution)</li>
+                        <li><strong>Disease?</strong> Soluble. (Biological repair)</li>
+                        <li><strong>Conflict?</strong> Soluble. (OS2 coordination knowledge)</li>
+                    </ul>
+                    <p style="margin-top: 15px;">If a solution exists in the "space of possibility," then the only barrier is the knowledge (the CIB) required to execute it.</p>
+                </div>
+                
+                <button class="btn-primary" onclick="showScreen('example'); markComplete(1);" style="width: 100%; margin-top: 30px;">
+                    Continue to Worked Example →
+                </button>
+            </div>
+            
+            <!-- Example Screen -->
+            <div id="exampleScreen" class="screen">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Complete Worked Example</h2>
+                
+                <div class="example-section">
+                    <h3>📋 Case Study: The Emergency Room Surgeon</h3>
+                    <p style="margin-bottom: 20px;">This example demonstrates ALL key concepts from Chapter 7 in a single integrated analysis.</p>
+                    
+                    <!-- Context -->
+                    <div class="example-step">
+                        <h4>Context</h4>
+                        <p>Dr. Sarah Chen is an emergency room surgeon. She has a Care foundation of 4.5 (high empathy, strong connection to patient suffering). She works at an understaffed urban hospital where crises are constant.</p>
+                    </div>
+                    
+                    <!-- Trajectory View -->
+                    <div class="example-step">
+                        <h4>1️⃣ Trajectory View (Standard Physics - Before Constructor Theory)</h4>
+                        <p><strong>Initial Conditions:</strong> Sarah enters a 48-hour shift. Undersaffed hospital. Multiple critical patients.</p>
+                        <p><strong>Predicted Trajectory:</strong> Sarah's Care-4.5 foundation generates strong emotional response to patient suffering. She stays awake through both nights. Skips meals. Absorbs trauma from each case. By hour 50, cortisol has degraded her prefrontal cortex function. Hands shaking. Makes fatal error. Patient dies. Sarah burns out and quits medicine within a month.</p>
+                        <p><strong>Deterministic Conclusion:</strong> "This is what happens when you care too much. The biology is inevitable."</p>
+                    </div>
+                    
+                    <!-- Level Analysis -->
+                    <div class="example-step">
+                        <h4>2️⃣ Three-Level Analysis (Constructor Theory View)</h4>
+                        
+                        <p><strong>Level 1 (Atomic):</strong></p>
+                        <p>Sarah's Care-4.5 PRF is encoded in specific synaptic weight patterns built over decades of assembly history. Her amygdala responds strongly to distress signals. Her insula shows high empathy activation. This is physical, deterministic, real.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Level 2 (Meaning - Where the Problem Actually Is):</strong></p>
+                        <p>Sarah experiences an OS1 coordination trap <em>with herself</em>:</p>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Warrant A:</strong> "Suffering obligates immediate response" (from Care-4.5 foundation)</li>
+                            <li><strong>Warrant B:</strong> "Biological systems require homeostasis" (from physical constraints)</li>
+                        </ul>
+                        <p>These warrants are <strong>incommensurable</strong>. You cannot derive "sleep is equally important" from "suffering obligates response" through logic. This is warrant incommensurability inside a single agent.</p>
+                        <p>Sarah tries OS1 coordination: Force agreement between incompatible warrants through willpower. <strong>Physics says no.</strong></p>
+                        
+                        <p style="margin-top: 15px;"><strong>Level 3 (Coordination):</strong></p>
+                        <p>Sarah operates solo in OS1 mode, trying to satisfy both warrants simultaneously. This is the Reactant pattern: sacrifice coherence for immediate impact.</p>
+                    </div>
+                    
+                    <!-- Counterfactual Analysis -->
+                    <div class="example-step">
+                        <h4>3️⃣ Counterfactual Analysis: What's Possible?</h4>
+                        
+                        <p><strong>Transformation A:</strong> Save patients sustainably over decades (Constructor outcome)</p>
+                        <p><strong>Transformation B:</strong> Save some patients now, burn out, quit medicine (Reactant outcome)</p>
+                        <p><strong>Transformation C:</strong> Refuse to engage emotionally, become detached/cynical (defensive outcome)</p>
+                        <p><strong>Transformation D:</strong> Quit medicine immediately (avoidance outcome)</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Current Trajectory:</strong> Heading toward Transformation B</p>
+                        <p><strong>Required Knowledge to Access Transformation A:</strong> OS2 coordination capacity</p>
+                    </div>
+                    
+                    <!-- OS2 Solution -->
+                    <div class="example-step">
+                        <h4>4️⃣ The OS2 Solution (Constructor Redesign)</h4>
+                        
+                        <p><strong>Shared Task:</strong> Save patients sustainably over decades (Sarah AND hospital AND patients all want this)</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Sarah's Capabilities (Care-4.5 enables):</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Rapid crisis assessment (recognizes distress patterns instantly)</li>
+                            <li>Strong patient rapport (builds trust quickly)</li>
+                            <li>High-stakes decision-making under emotional load</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Team Capabilities (Other PRF patterns enable):</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Dr. Martinez (Fairness-4.8): Systematic triage protocols, equitable resource allocation</li>
+                            <li>Nurse Johnson (Authority-4.2): Efficient hierarchy management, rapid team coordination</li>
+                            <li>Dr. Patel (Sanctity-4.0): Ritual maintenance (shift transitions, sterile protocols, recovery practices)</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Coordination Strategy:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Sarah handles emotionally complex cases (her Care enables patient trust)</li>
+                            <li>Martinez designs shift rotation system (his Fairness ensures no one burns out)</li>
+                            <li>Johnson coordinates team assignments (her Authority enables rapid deployment)</li>
+                            <li>Patel institutes recovery rituals (his Sanctity enables restoration practices)</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Key Insight:</strong> No one needs to agree on WHY this matters. Sarah doesn't need to convince Martinez that "empathy is more important than fairness." They just need to recognize the shared task and pool complementary capabilities.</p>
+                    </div>
+                    
+                    <!-- Code Integrity -->
+                    <div class="example-step">
+                        <h4>5️⃣ Code Integrity Check</h4>
+                        
+                        <p><strong>Reactant Pattern (before OS2):</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Optimizes for feeling (intensity of empathic response)</li>
+                            <li>Sacrifices biological coherence</li>
+                            <li>Degraded CIB (stress damages PFC, corrupts decision-making code)</li>
+                            <li>Constructor capacity destroyed</li>
+                            <li>Result: Saves 50 patients over 2 days, makes fatal error, quits medicine</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Constructor Pattern (with OS2):</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Optimizes for capacity (sustainable impact)</li>
+                            <li>Maintains biological coherence (sleep, food, emotional processing)</li>
+                            <li>Intact CIB (Code Integrity preserved)</li>
+                            <li>Constructor capacity maintained</li>
+                            <li>Result: Saves 50,000 patients over 30-year career</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Principle of Optimism -->
+                    <div class="example-step">
+                        <h4>6️⃣ Principle of Optimism Application</h4>
+                        
+                        <p><strong>Is "saving patients sustainably" physically impossible?</strong> No.</p>
+                        <p><strong>What knowledge was missing?</strong> OS2 coordination capacity</p>
+                        <p><strong>Once OS2 knowledge is acquired:</strong> The transformation becomes physically accessible</p>
+                        
+                        <p style="margin-top: 15px;"><strong>The "evil" (burnout, patient death, loss of medical talent) was caused by lack of knowledge at the meaning level, NOT by:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Atomic determinism (Sarah's Care-4.5 PRF)</li>
+                            <li>Insufficient caring (she cared deeply)</li>
+                            <li>Moral failure (she was trying to do the right thing)</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Solution:</strong> Acquire meaning-level knowledge (OS2 coordination). This acts as the Constructor that accesses Transformation A.</p>
+                    </div>
+                    
+                    <!-- Summary -->
+                    <div class="example-step" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-left-color: #28a745;">
+                        <h4>📊 Summary: Every Concept Demonstrated</h4>
+                        <ul style="margin-left: 20px;">
+                            <li>✅ Trajectory Trap → Constructor View (counterfactual possibilities)</li>
+                            <li>✅ Three Levels (atomic determinism + meaning-level choice + coordination)</li>
+                            <li>✅ OS1 failure (warrant incommensurability)</li>
+                            <li>✅ OS2 success (capability pooling)</li>
+                            <li>✅ Reactant vs Constructor (intensity vs capacity)</li>
+                            <li>✅ Code Integrity (maintaining CIB)</li>
+                            <li>✅ Principle of Optimism (knowledge solves problems)</li>
+                            <li>✅ Universal Constructor (coordination across PRF diversity)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="showScreen('apply'); markComplete(2);" style="width: 100%; margin-top: 30px;">
+                    Continue to Personal Application →
+                </button>
+            </div>
+            
+            <!-- Apply Screen -->
+            <div id="applyScreen" class="screen">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Apply to Your Life</h2>
+                
+                <p style="font-size: 1.1em; margin-bottom: 30px;">Complete these reflection exercises to deepen your understanding and apply Constructor Theory to your own experiences.</p>
+                
+                <!-- Reflection 1 -->
+                <div class="reflection-box">
+                    <h3>🔍 Reflection 1: Your Trajectory Trap</h3>
+                    <label for="reflect1">Describe a time when you felt trapped by "trajectory thinking"—when you believed the future was determined by the past and you had no real choice.</label>
+                    <span class="help-text">Example: "I thought I was destined to fail the class because I'd done poorly on the first exam" or "I believed the conflict with my roommate was unsolvable because of our personality differences"</span>
+                    <textarea id="reflect1" placeholder="Write your experience here..."></textarea>
+                    
+                    <label for="reflect1b" style="margin-top: 20px;">Now apply Constructor Theory: What counterfactual possibilities existed that you couldn't see then? What knowledge would have helped you access a better transformation?</label>
+                    <textarea id="reflect1b" placeholder="Looking back with Constructor Theory lens..."></textarea>
+                </div>
+                
+                <!-- Reflection 2 -->
+                <div class="reflection-box">
+                    <h3>⚡ Reflection 2: Your Reactant Pattern</h3>
+                    <label for="reflect2">Identify a situation where you acted as a "Reactant"—sacrificing your own wellbeing/coherence for a result. What was the long-term cost to your Constructor capacity?</label>
+                    <span class="help-text">Think about times you: stayed up multiple nights, skipped meals regularly, isolated yourself, stopped doing things that maintain your wellbeing, etc.</span>
+                    <textarea id="reflect2" placeholder="Describe your Reactant pattern..."></textarea>
+                    
+                    <label for="reflect2b" style="margin-top: 20px;">How could you redesign this as a Constructor pattern? What would need to change to maintain Code Integrity while still achieving the goal?</label>
+                    <span class="help-text">Consider: distributing load through team/BioBond, chunking differently, reducing scope to sustainable level, coordinating through OS2</span>
+                    <textarea id="reflect2b" placeholder="Your Constructor redesign..."></textarea>
+                </div>
+                
+                <!-- Reflection 3 -->
+                <div class="reflection-box">
+                    <h3>🔴 → 🟢 Reflection 3: OS1 Trap You've Experienced</h3>
+                    <label for="reflect3">Describe a conflict where you and another person had incompatible values/warrants. How did trying to achieve warrant agreement (OS1) fail?</label>
+                    <span class="help-text">Example: You value environmental protection (Sanctity/Care), they value economic growth (Fairness/Liberty). Arguments went nowhere.</span>
+                    <textarea id="reflect3" placeholder="Describe the OS1 failure..."></textarea>
+                    
+                    <label for="reflect3b" style="margin-top: 20px;">Reframe this conflict through OS2: What was the shared task? What capabilities did each person's PRF enable? How could you have coordinated without warrant agreement?</label>
+                    <span class="help-text">Focus on: what outcome both wanted (even for different reasons), what each person was good at, how to pool capabilities</span>
+                    <textarea id="reflect3b" placeholder="Your OS2 reframe..."></textarea>
+                </div>
+                
+                <!-- Reflection 4 -->
+                <div class="reflection-box">
+                    <h3>🌌 Reflection 4: Your Constructor Capacity</h3>
+                    <label for="reflect4">What capabilities does your PRF enable? What are you a "Specific Constructor" for?</label>
+                    <span class="help-text">Think about: What types of problems do you solve easily that others struggle with? What patterns do you recognize quickly? What transformations can you cause reliably?</span>
+                    <textarea id="reflect4" placeholder="Your Constructor capabilities..."></textarea>
+                    
+                    <label for="reflect4b" style="margin-top: 20px;">To approach Universal Constructor status, what complementary capabilities do you need from others? Who in your network has PRF patterns that enable what you can't do?</label>
+                    <span class="help-text">Identify specific people and their PRF-enabled capabilities that complement yours</span>
+                    <textarea id="reflect4b" placeholder="Complementary capabilities needed..."></textarea>
+                </div>
+                
+                <!-- Reflection 5 -->
+                <div class="reflection-box">
+                    <h3>🌅 Reflection 5: Principle of Optimism Application</h3>
+                    <label for="reflect5">Identify a problem you currently face. Is it physically impossible (violates laws of physics) or just unsolved (lacks the right knowledge)?</label>
+                    <span class="help-text">Be honest: Most problems we face are NOT physically impossible. They're knowledge gaps.</span>
+                    <textarea id="reflect5" placeholder="Your problem and physical possibility assessment..."></textarea>
+                    
+                    <label for="reflect5b" style="margin-top: 20px;">What specific knowledge/CIB would solve this problem? Where could you acquire it, or who has it that you could coordinate with via OS2?</label>
+                    <span class="help-text">Be concrete: What do you need to learn? Who knows how to do this? How could you coordinate?</span>
+                    <textarea id="reflect5b" placeholder="Knowledge needed and acquisition strategy..."></textarea>
+                </div>
+                
+                <!-- Reflection 6 -->
+                <div class="reflection-box">
+                    <h3>🛡️ Reflection 6: Code Integrity Assessment</h3>
+                    <label for="reflect6">What practices maintain your Code Integrity (your CIB)? What corrupts it?</label>
+                    <span class="help-text">Maintains: sleep, exercise, meaningful relationships, time in nature, creative work, etc. Corrupts: chronic stress, isolation, substance abuse, self-criticism, toxic relationships, etc.</span>
+                    <textarea id="reflect6" placeholder="What maintains vs corrupts your Code Integrity..."></textarea>
+                    
+                    <label for="reflect6b" style="margin-top: 20px;">What is one change you could make this week to better maintain your Constructor capacity?</label>
+                    <span class="help-text">Make it specific and sustainable. Small changes with high sustainability > big changes that burn you out</span>
+                    <textarea id="reflect6b" placeholder="One specific change for this week..."></textarea>
+                </div>
+                
+                <button class="btn-primary" onclick="saveReflections(); showScreen('dashboard'); markComplete(3);" style="width: 100%; margin-top: 30px;">
+                    Save Reflections & Continue to Dashboard →
+                </button>
+            </div>
+            
+            <!-- Dashboard Screen - copy from original but simplified -->
+            <div id="dashboardScreen" class="screen">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Constructor's Dashboard Tool</h2>
+                
+                <p style="font-size: 1.1em; margin-bottom: 30px;">Now apply the complete framework to a real decision you're facing. This tool will guide you through the 5-step Constructor analysis.</p>
+                
+                <div class="concept-box">
+                    <h3>📋 The 5-Step Constructor's Dashboard</h3>
+                    <p><strong>Step 0:</strong> OS1/OS2 Diagnostic (What type of coordination?)</p>
+                    <p><strong>Step 1:</strong> Define the Transformation (What specific outcome?)</p>
+                    <p><strong>Step 2:</strong> Check Physical Possibility (Impossible or just difficult?)</p>
+                    <p><strong>Step 3:</strong> Constructor Capacity Check (What knowledge/capabilities needed?)</p>
+                    <p><strong>Step 4:</strong> Reactant vs Constructor Check (Will this burn you out?)</p>
+                </div>
+                
+                <div class="reflection-box">
+                    <h3>Your Dashboard Analysis</h3>
+                    
+                    <label for="dashboard0">Step 0: What decision/problem are you analyzing?</label>
+                    <span class="help-text">Briefly describe the situation</span>
+                    <textarea id="dashboard0" placeholder="The decision or problem I'm facing..."></textarea>
+                    
+                    <label for="dashboard1" style="margin-top: 20px;">Step 1: What specific transformation are you trying to achieve?</label>
+                    <span class="help-text">Be concrete. Not "make things better" but "increase X by Y% through Z method"</span>
+                    <textarea id="dashboard1" placeholder="The specific transformation I want..."></textarea>
+                    
+                    <label for="dashboard2" style="margin-top: 20px;">Step 2: Is this transformation physically possible or physically impossible?</label>
+                    <span class="help-text">Honest assessment: Does it violate laws of physics? Or is it just hard/unknown?</span>
+                    <textarea id="dashboard2" placeholder="Physical possibility assessment..."></textarea>
+                    
+                    <label for="dashboard3" style="margin-top: 20px;">Step 3: What Constructor capacity is required? Do you have it, or do you need OS2 coordination?</label>
+                    <span class="help-text">List: capabilities needed, which you have, which others have, who you could coordinate with</span>
+                    <textarea id="dashboard3" placeholder="Constructor capacity analysis..."></textarea>
+                    
+                    <label for="dashboard4" style="margin-top: 20px;">Step 4: Will your current approach turn you into a Reactant or allow you to operate as a Constructor?</label>
+                    <span class="help-text">Honest: Will this degrade your Code Integrity? Can you sustain this? Do you need to redesign?</span>
+                    <textarea id="dashboard4" placeholder="Reactant vs Constructor assessment..."></textarea>
+                    
+                    <label for="dashboard5" style="margin-top: 20px;">Final Analysis: Based on the above, what's your Constructor strategy?</label>
+                    <span class="help-text">Synthesize everything: How will you access the counterfactual transformation while maintaining Constructor capacity?</span>
+                    <textarea id="dashboard5" placeholder="My Constructor strategy..."></textarea>
+                </div>
+                
+                <button class="btn-primary" onclick="saveDashboard(); markComplete(4);" style="width: 100%; margin-top: 30px;">
+                    Save Your Dashboard Analysis ✓
+                </button>
+                
+                <div id="completionMessage" class="success-box" style="display: none; margin-top: 30px;">
+                    <h3>🎉 Chapter 7 Module Complete!</h3>
+                    <p>You've successfully completed all components:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>✅ Read complete Chapter 7 content</li>
+                        <li>✅ Studied worked example</li>
+                        <li>✅ Completed personal reflections</li>
+                        <li>✅ Applied Constructor's Dashboard to your decision</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>All your work is saved in your browser.</strong> You can return anytime to review or revise your responses.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load saved data on page load
+        window.addEventListener('load', function() {
+            loadSavedData();
+            updateProgress();
+        });
+        
+        // Navigation
+        function showScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-buttons button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(screenName + 'Screen').classList.add('active');
+            const navButton = document.getElementById('nav' + screenName.charAt(0).toUpperCase() + screenName.slice(1));
+            if (navButton) navButton.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+        
+        // Progress tracking
+        function markComplete(step) {
+            localStorage.setItem('ch7_progress_' + step, 'true');
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            for (let i = 1; i <= 4; i++) {
+                const isComplete = localStorage.getItem('ch7_progress_' + i) === 'true';
+                const elem = document.getElementById('prog' + i);
+                if (isComplete && elem) {
+                    elem.classList.add('completed');
+                }
+            }
+            
+            // Check if all complete
+            const allComplete = [1,2,3,4].every(i => 
+                localStorage.getItem('ch7_progress_' + i) === 'true'
+            );
+            
+            if (allComplete) {
+                const msg = document.getElementById('completionMessage');
+                if (msg) msg.style.display = 'block';
+            }
+        }
+        
+        // Save reflections
+        function saveReflections() {
+            const reflectionIds = ['reflect1', 'reflect1b', 'reflect2', 'reflect2b', 
+                                  'reflect3', 'reflect3b', 'reflect4', 'reflect4b',
+                                  'reflect5', 'reflect5b', 'reflect6', 'reflect6b'];
+            
+            reflectionIds.forEach(id => {
+                const elem = document.getElementById(id);
+                if (elem) {
+                    localStorage.setItem('ch7_' + id, elem.value);
+                }
+            });
+            
+            alert('✓ Your reflections have been saved!');
+        }
+        
+        // Save dashboard
+        function saveDashboard() {
+            const dashboardIds = ['dashboard0', 'dashboard1', 'dashboard2', 
+                                 'dashboard3', 'dashboard4', 'dashboard5'];
+            
+            dashboardIds.forEach(id => {
+                const elem = document.getElementById(id);
+                if (elem) {
+                    localStorage.setItem('ch7_' + id, elem.value);
+                }
+            });
+            
+            alert('✓ Your dashboard analysis has been saved!');
+        }
+        
+        // Load saved data
+        function loadSavedData() {
+            // Load reflections
+            const reflectionIds = ['reflect1', 'reflect1b', 'reflect2', 'reflect2b', 
+                                  'reflect3', 'reflect3b', 'reflect4', 'reflect4b',
+                                  'reflect5', 'reflect5b', 'reflect6', 'reflect6b'];
+            
+            reflectionIds.forEach(id => {
+                const saved = localStorage.getItem('ch7_' + id);
+                const elem = document.getElementById(id);
+                if (saved && elem) {
+                    elem.value = saved;
+                }
+            });
+            
+            // Load dashboard
+            const dashboardIds = ['dashboard0', 'dashboard1', 'dashboard2', 
+                                 'dashboard3', 'dashboard4', 'dashboard5'];
+            
+            dashboardIds.forEach(id => {
+                const saved = localStorage.getItem('ch7_' + id);
+                const elem = document.getElementById(id);
+                if (saved && elem) {
+                    elem.value = saved;
+                }
+            });
+        }
+        
+        // Auto-save as user types (debounced)
+        let autoSaveTimeout;
+        document.addEventListener('input', function(e) {
+            if (e.target.tagName === 'TEXTAREA') {
+                clearTimeout(autoSaveTimeout);
+                autoSaveTimeout = setTimeout(() => {
+                    localStorage.setItem('ch7_' + e.target.id, e.target.value);
+                }, 1000);
+            }
+        });
+    </script>
 </body>
 </html>
